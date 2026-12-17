@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="lantern-badge" aria-hidden="true">🏮</div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p>Spot the difference, light by light</p>
+      </div>
+    </div>
+    <div id="hud" role="status" aria-live="polite">
+      <div class="hud-card accent"><span>Remaining</span><strong id="remaining">8</strong></div>
+      <div class="hud-card"><span>Found</span><strong id="found">0 / 8</strong></div>
+      <div class="hud-card"><span>Time</span><strong id="time">2:30</strong></div>
+      <div class="hud-card"><span>Score</span><strong id="score">0</strong></div>
+      <div class="hud-card"><span>Mistakes</span><strong id="mistakes">0</strong></div>
+    </div>
+  </header>
+
+  <section id="controls" aria-label="Game controls">
+    <nav id="levels" aria-label="Levels"></nav>
+    <div id="control-buttons">
+      <label>Difficulty
+        <select id="difficulty">
+          <option value="relaxed">Relaxed</option>
+          <option value="classic" selected>Classic</option>
+          <option value="expert">Expert</option>
+        </select>
+      </label>
+      <button id="hint" type="button">💡 Hint <span id="hints-left">(3)</span></button>
+      <button id="restart" type="button">↻ Restart</button>
+      <button id="sound" type="button" aria-pressed="true">🔊 Sound</button>
+    </div>
+  </section>
+
+  <section id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="dot left-dot"></span>Picture A</figcaption>
+      <canvas id="panel-a" width="560" height="420" tabindex="0" aria-label="Picture A. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="dot right-dot"></span>Picture B</figcaption>
+      <canvas id="panel-b" width="560" height="420" tabindex="0" aria-label="Picture B. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <div id="overlay-emoji">🎉</div>
+        <h2 id="overlay-title">Scene complete!</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-stars" aria-label="Stars earned"></div>
+        <button id="overlay-button" type="button">Next scene →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer">
+    <p id="message">Two pictures, eight secrets. Click either picture where they differ.</p>
+    <p id="keys">Mouse: click a difference &nbsp;·&nbsp; Keyboard: arrows move the ring, Tab switches picture, Enter marks, H = hint, R = restart, M = mute</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
